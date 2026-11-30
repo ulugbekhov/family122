@@ -1,0 +1,112 @@
+
+<!doctype html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FAMILY</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION -->
+    <div id="auth" class="hidden">
+        <div class="hero">
+            <div class="logo">F</div>
+            <small>PRIVATE FAMILY SPACE</small>
+            <h1>Oilaviy tarix.<br><i>Bir joyda.</i></h1>
+            <p>Oilangiz a’zolari, yutuqlari va maqsadlari uchun yagona makon.</p>
+        </div>
+
+        <form id="login">
+            <div class="logo">FAMILY</div>
+            <h2>Tizimga kirish</h2>
+            <p>Email orqali xavfsiz kirish</p>
+
+            <label>
+                Email
+                <input id="email" type="email" required placeholder="name@example.com">
+            </label>
+
+            <label>
+                Parol
+                <input id="password" type="password" required minlength="6">
+            </label>
+
+            <button>Kirish →</button>
+            <div id="error"></div>
+            <small>Supabase sozlamalari uchun README.md ni ko‘ring.</small>
+        </form>
+    </div>
+
+    <!-- MAIN APPLICATION -->
+    <div id="app" class="hidden">
+        <aside>
+            <div class="brand"><b>F</b> FAMILY <small>PRIVATE</small></div>
+
+            <p class="muted">WORKSPACE</p>
+
+            <nav id="nav">
+                <button data-page="overview">▦　 Umumiy ko‘rinish</button>
+                <button data-page="members">♧　 Oila a’zolari</button>
+                <button data-page="achievements">✧　 Yutuqlar</button>
+                <button data-page="goals">◎　 Maqsadlar</button>
+                <button data-page="education">▤　 Ta’lim</button>
+                <button data-page="employment">▣　 Ish faoliyati</button>
+                <button data-page="history">◷　 Oila tarixi</button>
+                <button data-page="media">▧　 Media va hujjatlar</button>
+                <button data-page="reports">▥　 Hisobotlar</button>
+                <button data-page="admins">♙　 Foydalanuvchilar</button>
+                <button data-page="activity">↗　 Faollik tarixi</button>
+                <button data-page="settings">⚙　 Sozlamalar</button>
+            </nav>
+
+            <div class="user">
+                <span id="who">Owner</span>
+                <button id="logout">Chiqish ↗</button>
+            </div>
+        </aside>
+
+        <main>
+            <header>
+                <span id="crumb">Umumiy ko‘rinish</span>
+
+                <div>
+                    <span class="live">● LIVE DATABASE</span>
+                    <button id="theme">☼</button>
+
+                    <select id="lang">
+                        <option value="uz">UZ</option>
+                        <option value="ru">RU</option>
+                        <option value="en">EN</option>
+                    </select>
+                </div>
+            </header>
+
+            <section id="content"></section>
+
+            <footer>FAMILY · Private family management</footer>
+        </main>
+    </div>
+
+    <!-- MODAL -->
+    <dialog id="modal">
+        <form id="record">
+            <h2 id="modalTitle">Yangi yozuv</h2>
+            <div id="fields"></div>
+
+            <menu>
+                <button type="button" id="cancel">Bekor qilish</button>
+                <button>Saqlash →</button>
+            </menu>
+        </form>
+    </dialog>
+
+    <div id="toast"></div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
